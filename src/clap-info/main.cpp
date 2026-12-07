@@ -421,9 +421,11 @@ int main(int argc, char **argv)
                 clap_info_host::createAudioPortsConfigJson(inst);
 
             // Some 'is implemented' only ones. This is the
-            // entire 1.2.0 list generated with
+            // entire 1.2.11 list generated with
             // grep -r CLAP_EXT libs/clap/include | grep static | awk '{print $5}' | sed -e
             // 's/\[\]/,/' and then remove the ones handled above by hand
+            // and the host-only ones (background-progress, param-hovered,
+            // scratch-memory, transport-control, undo)
             for (auto ext : {
                      CLAP_EXT_AMBISONIC,
                      CLAP_EXT_AMBISONIC_COMPAT,
@@ -431,18 +433,27 @@ int main(int argc, char **argv)
                      CLAP_EXT_AUDIO_PORTS_ACTIVATION_COMPAT,
                      CLAP_EXT_AUDIO_PORTS_CONFIG_INFO,
                      CLAP_EXT_AUDIO_PORTS_CONFIG_INFO_COMPAT,
+                     CLAP_EXT_BACKGROUND_ACTIVATION,
+                     CLAP_EXT_BACKGROUND_STATE_CONTEXT,
                      CLAP_EXT_CONFIGURABLE_AUDIO_PORTS,
                      CLAP_EXT_CONFIGURABLE_AUDIO_PORTS_COMPAT,
                      CLAP_EXT_CONTEXT_MENU,
                      CLAP_EXT_CONTEXT_MENU_COMPAT,
+                     CLAP_EXT_EMBEDDED_HARDWARE,
                      CLAP_EXT_EVENT_REGISTRY,
                      CLAP_EXT_EXTENSIBLE_AUDIO_PORTS,
+                     CLAP_EXT_FLUSH_EVENTS,
+                     CLAP_EXT_GAIN_ADJUSTMENT_METERING,
                      CLAP_EXT_LOG,
+                     CLAP_EXT_MINI_CURVE_DISPLAY,
+                     CLAP_EXT_OCTAVE_NUMBER,
                      CLAP_EXT_PARAM_INDICATION,
                      CLAP_EXT_PARAM_INDICATION_COMPAT,
+                     CLAP_EXT_PARAMS_ORIGIN,
                      CLAP_EXT_POSIX_FD_SUPPORT,
                      CLAP_EXT_PRESET_LOAD,
                      CLAP_EXT_PRESET_LOAD_COMPAT,
+                     CLAP_EXT_PROJECT_LOCATION,
                      CLAP_EXT_REMOTE_CONTROLS,
                      CLAP_EXT_REMOTE_CONTROLS_COMPAT,
                      CLAP_EXT_RENDER,
@@ -455,11 +466,12 @@ int main(int argc, char **argv)
                      CLAP_EXT_TIMER_SUPPORT,
                      CLAP_EXT_TRACK_INFO,
                      CLAP_EXT_TRACK_INFO_COMPAT,
-                     CLAP_EXT_TRANSPORT_CONTROL,
                      CLAP_EXT_TRIGGERS,
                      CLAP_EXT_TUNING,
+                     CLAP_EXT_UNDO_CONTEXT,
+                     CLAP_EXT_UNDO_DELTA,
                      CLAP_EXT_VOICE_INFO,
-
+                     CLAP_EXT_WEBVIEW,
                  })
             {
                 auto exf = inst->get_extension(inst, ext);
